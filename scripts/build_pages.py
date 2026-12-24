@@ -95,7 +95,7 @@ def promo():
     return f"""<div class="flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl border border-plata/20 bg-surface-container p-5 sm:p-6">
   <span class="grid place-items-center w-11 h-11 rounded-xl bg-primary/15 text-primary shrink-0">{icon("local_offer", "text-2xl")}</span>
   <div class="flex-1"><p class="font-semibold text-on-background">Promoción de 8 canciones entre semana</p>
-  <p class="text-sm text-on-background/70">De lunes a jueves, dentro de la ZMG, con canciones pre-seleccionadas. En días festivos el precio por tanda es distinto.</p></div>
+  <p class="text-sm text-on-background/70"><strong class="text-primary font-semibold">Aplican restricciones.</strong> Solo de lunes a jueves, dentro de la ZMG y con canciones pre-seleccionadas. En días festivos el precio por tanda es distinto.</p></div>
   <a href="/precios/" class="inline-flex items-center gap-1.5 font-semibold text-primary min-h-[44px]"><span class="underline underline-offset-4">Ver todos los precios</span>{icon("arrow_forward", "text-base")}</a>
 </div>"""
 
@@ -199,8 +199,11 @@ P['precios'] = dict(
 <p>Cobramos por tanda: {b("45 minutos de música en vivo")}. Una hora y media son 2 tandas. Con 5 músicos, 1 tanda cuesta $3,700 y 2 tandas (1 h 30 min) $7,400, dentro de la ZMG.</p>
 <p>Agendas desde una tanda, sujeto a disponibilidad. Si necesitas otro horario o algo fuera de lo común, escríbenos por WhatsApp y lo vemos contigo.</p>
 ''', fondo='bg-surface-container-lowest') + seccion('Promoción de 8 canciones entre semana', f'''
-<p>Para algo corto, como unas Mañanitas o una sorpresa: {b("8 canciones pre-seleccionadas")}, unos 25 minutos de música, desde $1,899.</p>
-{lista(["De lunes a jueves", "Dentro de la Zona Metropolitana de Guadalajara", "Las canciones ya vienen seleccionadas", "No incluye canción de cortesía"])}
+<p>Para algo corto, como unas Mañanitas o una sorpresa: {b("8 canciones pre-seleccionadas")}, desde $1,899.</p>
+<div class="rounded-2xl border border-primary/70 bg-primary/[0.06] p-5 sm:p-6">
+<p class="font-semibold text-primary mb-4">Aplican restricciones</p>
+{lista(["Solo de lunes a jueves", "Solo dentro de la Zona Metropolitana de Guadalajara", "Las canciones ya vienen seleccionadas", "No incluye canción de cortesía"])}
+</div>
 <p>Las condiciones y fechas disponibles de esta y otras promociones te las damos por {enlace(WA + quote("Hola, quiero información de la promoción de 8 canciones."), "WhatsApp")}.</p>
 ''') + seccion('Precios en días festivos', f'''
 <p>En estas fechas el precio por tanda es distinto:</p>
@@ -233,7 +236,7 @@ P['precios'] = dict(
         'Efectivo, sin comisión', 'Transferencia SPEI o depósito',
         'Tarjeta, con 5% adicional por comisión', '3, 9 y 12 meses sin intereses con Mercado Pago (aplica la comisión del servicio de pago)',
         'Factura fiscal (CFDI) para empresas y particulares']), fondo='bg-surface-container-lowest'),
-    faq=[('¿Cuánto cuesta un mariachi en Guadalajara?', 'Con nosotros, una tanda de 45 minutos cuesta $2,500 con 3 músicos, $3,700 con 5 y $9,700 con 15, dentro de la Zona Metropolitana de Guadalajara. De lunes a jueves también hay una promoción de 8 canciones; pregúntanos por ella en WhatsApp.'),
+    faq=[('¿Cuánto cuesta un mariachi en Guadalajara?', 'Con nosotros, una tanda de 45 minutos cuesta $2,500 con 3 músicos, $3,700 con 5 y $9,700 con 15, dentro de la Zona Metropolitana de Guadalajara. De lunes a jueves también hay una promoción de 8 canciones (aplican restricciones); pregúntanos por ella en WhatsApp.'),
          ('¿Cuánto cobra un mariachi por hora?', 'Cobramos por tanda de 45 minutos: desde $2,500 con 3 músicos y $3,700 con 5. Una hora y media son 2 tandas; con 5 músicos, $7,400 dentro de la ZMG.'),
          ('¿El precio cambia en días festivos?', 'Sí. El 10 de mayo, el 15 de septiembre por la noche, el 12 de diciembre, la noche del 24 de diciembre y del 31 de diciembre al 1 de enero la tanda cuesta desde $2,700 con 3 integrantes y $4,100 con 5.'),
          ('¿Qué es una tanda?', 'Son 45 minutos de música en vivo, con audio profesional incluido. Puedes contratar una o varias tandas seguidas.'),
@@ -288,7 +291,7 @@ P['serenatas'] = dict(
 <p>Atendemos eventos para el mismo día, según la disponibilidad de la agenda y el tiempo de traslado a tu domicilio. Escríbenos por WhatsApp con la {b("dirección, la hora y el número de músicos")} y te confirmamos en ese momento.</p>
 ''', fondo='bg-surface-container-lowest') + seccion('Cuánto cuesta una serenata', lista([
         f'{b("Por tanda de 45 minutos:")} $2,500 con 3 músicos, $3,700 con 5. Aquí eliges tú las canciones y las dedicatorias.',
-        f'{b("Paquete de 8 canciones:")} canciones pre-seleccionadas, de lunes a jueves, sin pilón y solo dentro de la ZMG.',
+        f'{b("Paquete de 8 canciones:")} {b("aplican restricciones.")} Canciones pre-seleccionadas, solo de lunes a jueves, sin pilón y solo dentro de la ZMG.',
         f'{b("Fuera de la ZMG:")} se cotiza por tanda y se suma el costo de traslado.']) + '\n' + PRECIOS_LINK) + seccion('Cómo pedir tu serenata', '''
 <ol class="space-y-4">
   <li class="flex items-center gap-4"><span class="paso-concho shrink-0">1</span><span>Elige fecha, hora y la dirección donde llegamos.</span></li>
@@ -341,7 +344,7 @@ P['dia-de-las-madres'] = dict(
 <p>Si lo decides a última hora, escríbenos de todos modos: atendemos el mismo día según la disponibilidad y el tiempo de traslado.</p>
 ''') + seccion('Opciones y precios', lista([
         f'{b("Por tanda de 45 minutos:")} $2,500 con 3 músicos, $3,700 con 5. Tú eliges las canciones para mamá.',
-        f'{b("Paquete de 8 canciones:")} aplica cuando el 10 de mayo cae de lunes a jueves, dentro de la ZMG y sin pilón.',
+        f'{b("Paquete de 8 canciones:")} {b("aplican restricciones.")} Solo cuando el 10 de mayo cae de lunes a jueves, dentro de la ZMG y sin pilón.',
         f'{b("Fuera de la ZMG:")} por tanda, con costo de traslado.']) + '\n' + PRECIOS_LINK, fondo='bg-surface-container-lowest') + seccion('Lo que necesitamos para tu serenata', lista([
         'La dirección completa y la hora', 'El número de músicos y si prefieres paquete o tandas',
         'Las canciones y el nombre de mamá para la dedicatoria',
@@ -383,7 +386,7 @@ P['mariachi-en-zapopan'] = dict(
         'Mándanos por WhatsApp la fecha, la hora y la dirección del evento.',
         'Elige el número de músicos y cuántas tandas necesitas.',
         'Te confirmamos disponibilidad y precio final. El anticipo no es obligatorio, pero asegura tu fecha.']), fondo='bg-surface-container-lowest'),
-    faq=[('¿Cuánto cobra un mariachi en Zapopan?', 'Con nosotros, una tanda de 45 minutos cuesta $2,500 con 3 músicos, $3,700 con 5 y $9,700 con 15, igual que en el resto de la ZMG. De lunes a jueves también hay una promoción de 8 canciones; pregúntanos por ella en WhatsApp.'),
+    faq=[('¿Cuánto cobra un mariachi en Zapopan?', 'Con nosotros, una tanda de 45 minutos cuesta $2,500 con 3 músicos, $3,700 con 5 y $9,700 con 15, igual que en el resto de la ZMG. De lunes a jueves también hay una promoción de 8 canciones (aplican restricciones); pregúntanos por ella en WhatsApp.'),
          ('¿Pueden llegar hoy?', 'Sí, según la disponibilidad de la agenda y el tiempo de traslado. Escríbenos por WhatsApp con la dirección y la hora y te confirmamos en ese momento.'),
          ('¿Cobran traslado dentro de Zapopan?', 'No. Zapopan está dentro de la Zona Metropolitana de Guadalajara, así que aplica el precio normal por tanda. Solo los eventos fuera de la ZMG llevan costo de traslado.')],
     resena='victor',

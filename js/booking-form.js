@@ -118,9 +118,9 @@ function initBookingForm() {
       return {
         members,
         total: 'Desde $1,899 MXN',
-        detalle: `${members} músicos · Paquete de 8 canciones · lunes a jueves · sin pilón · dentro de la ZMG. El precio para ${members} músicos se confirma por WhatsApp.`,
+        detalle: `${members} músicos · Paquete de 8 canciones. Aplican restricciones: solo de lunes a jueves, solo dentro de la ZMG, canciones pre-seleccionadas y sin pilón. El precio para ${members} músicos se confirma por WhatsApp.`,
         duracion: 'Paquete de 8 canciones (lunes a jueves)',
-        presupuesto: `Paquete de 8 canciones desde $1,899 MXN; precio para ${members} músicos por confirmar`
+        presupuesto: `Paquete de 8 canciones desde $1,899 MXN (aplican restricciones); precio para ${members} músicos por confirmar`
       };
     }
 
